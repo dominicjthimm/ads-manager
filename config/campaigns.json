@@ -21,7 +21,7 @@
           "custom_audiences": []
         },
         "placements": ["automatic"],
-        "optimization_goal": "OUTCOME_LEADS"
+        "optimization_goal": "OUTCOME_CONVERSIONS"
       },
       "created_at": "2024-01-01T00:00:00Z",
       "updated_at": "2024-01-01T00:00:00Z"

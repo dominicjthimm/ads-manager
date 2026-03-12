@@ -43,7 +43,7 @@ export async function createMetaAdSet(data: CreateAdSetRequest): Promise<MetaAdS
       name: data.name,
       campaign_id: data.campaign_id,
       bid_strategy: data.bid_strategy || 'LOWEST_COST_WITHOUT_CAP',
-      optimization_goal: data.optimization_goal || 'REACH',
+      optimization_goal: data.optimization_goal || 'OUTCOME_CONVERSIONS',
       billing_event: data.billing_event || 'IMPRESSIONS',
       status: data.status || 'PAUSED',
       access_token: process.env.META_ACCESS_TOKEN
