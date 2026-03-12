@@ -1,0 +1,78 @@
+{
+  "active_campaign": "lead_generation",
+  "campaigns": {
+    "lead_generation": {
+      "id": "lead_generation",
+      "name": "Lead Generation Campaign",
+      "description": "Default lead generation campaign configuration with manual bidding",
+      "meta_api_version": "v21.0",
+      "settings": {
+        "auto_publish": false,
+        "budget_optimization": true,
+        "daily_budget": 2000,
+        "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+        "targeting": {
+          "age_range": {
+            "min": 25,
+            "max": 55
+          },
+          "interests": ["lead generation", "business", "marketing"],
+          "behaviors": ["small_business_owners"],
+          "custom_audiences": []
+        },
+        "placements": ["automatic"],
+        "optimization_goal": "OUTCOME_LEADS"
+      },
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    },
+    "default": {
+      "id": "default",
+      "name": "Default Campaign",
+      "description": "Default campaign configuration",
+      "meta_api_version": "v21.0",
+      "settings": {
+        "auto_publish": false,
+        "budget_optimization": true,
+        "daily_budget": 2000,
+        "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+        "targeting": {
+          "age_range": {
+            "min": 18,
+            "max": 65
+          },
+          "interests": [],
+          "behaviors": [],
+          "custom_audiences": []
+        },
+        "placements": ["automatic"],
+        "optimization_goal": "OUTCOME_AWARENESS"
+      },
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    },
+    "engagement": {
+      "id": "engagement", 
+      "name": "Engagement Campaign",
+      "description": "Campaign optimized for engagement",
+      "meta_api_version": "v21.0",
+      "settings": {
+        "auto_publish": false,
+        "budget_optimization": true,
+        "targeting": {
+          "age_range": {
+            "min": 21,
+            "max": 45
+          },
+          "interests": ["fitness", "health", "wellness"],
+          "behaviors": ["mobile_users"],
+          "custom_audiences": []
+        },
+        "placements": ["feed", "stories"],
+        "optimization_goal": "OUTCOME_ENGAGEMENT"
+      },
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  }
+}
