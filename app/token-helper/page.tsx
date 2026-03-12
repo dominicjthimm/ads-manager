@@ -1,13 +1,30 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function TokenHelper() {
   const [step, setStep] = useState(1);
+  const [authCode, setAuthCode] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   const appId = '1258821209561486'; // From your .env.local
 
+  useEffect(() => {
+    setIsClient(true);
+    
+    // Check if we're returning from Facebook OAuth
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get('code');
+    const errorParam = urlParams.get('error');
+    
+    setAuthCode(code);
+    setError(errorParam);
+  }, []);
+
   const generateAuthUrl = () => {
+    if (!isClient) return '#';
+    
     const redirectUri = encodeURIComponent(`${window.location.origin}/token-helper`);
     const scope = encodeURIComponent('ads_management,ads_read,business_management');
     const state = encodeURIComponent('meta_token_generation');
@@ -25,10 +42,9 @@ export default function TokenHelper() {
     return await response.json();
   };
 
-  // Check if we're returning from Facebook OAuth
-  const urlParams = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
-  const authCode = urlParams.get('code');
-  const error = urlParams.get('error');
+  if (!isClient) {
+    return <div>Loading...</div>;
+  }
 
   if (error) {
     return (
@@ -36,10 +52,10 @@ export default function TokenHelper() {
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
           <h2 className="font-bold text-lg mb-2">Authorization Error</h2>
           <p>Error: {error}</p>
-          <p>Description: {urlParams.get('error_description')}</p>
+          <p>Description: {new URLSearchParams(window.location.search).get('error_description')}</p>
         </div>
         <button 
-          onClick={() => window.location.href = '/token-helper'}
+          onClick={() => { if (typeof window !== 'undefined') window.location.href = '/token-helper'; }}
           className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
           Try Again
@@ -207,7 +223,7 @@ function TokenExchange({ code }: { code: string }) {
                 <h2 className="text-lg font-semibold text-red-800 mb-2">❌ Exchange Failed</h2>
                 <p className="text-red-600">{result.error}</p>
                 <button 
-                  onClick={() => window.location.href = '/token-helper'}
+                  onClick={() => { if (typeof window !== 'undefined') window.location.href = '/token-helper'; }}
                   className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
                 >
                   Try Again

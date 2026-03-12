@@ -110,7 +110,7 @@ export async function uploadAdImage(imageBuffer: Buffer, adAccountId: string): P
     // Create form data for image upload
     const formData = new FormData();
     formData.append('access_token', process.env.META_ACCESS_TOKEN);
-    formData.append('filename', new Blob([imageBuffer]), 'ad_image.jpg');
+    formData.append('filename', new Blob([new Uint8Array(imageBuffer)]), 'ad_image.jpg');
 
     const response = await fetch(url, {
       method: 'POST',
