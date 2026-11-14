@@ -152,8 +152,20 @@ async function callVertexAI(prompt: string): Promise<{ ads: GeneratedAd[] }> {
 
     console.log('Vertex AI API Response:', responseData);
 
-    // Extract the generated text from the response
-    const generatedText = responseData.candidates?.[0]?.content?.parts?.[0]?.text;
+    // Handle streaming response - responseData is an array of chunks
+    let generatedText = '';
+    
+    if (Array.isArray(responseData)) {
+      // Combine all chunks to get the full response
+      for (const chunk of responseData) {
+        if (chunk.candidates?.[0]?.content?.parts?.[0]?.text) {
+          generatedText += chunk.candidates[0].content.parts[0].text;
+        }
+      }
+    } else {
+      // Single response format
+      generatedText = responseData.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    }
     
     if (!generatedText) {
       throw new Error('No generated text received from Vertex AI');

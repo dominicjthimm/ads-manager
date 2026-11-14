@@ -2,13 +2,14 @@ export interface CreateAdRequest {
   adset_id: string;
   name: string;
   creative: {
-    title: string;
-    body: string;
+    title?: string;
+    body?: string;
     image_url?: string;
     image_hash?: string;
     call_to_action_type?: string;
     link_url?: string;
     instagram_actor_id?: string;
+    creative_id?: string; // For using existing creatives
   };
   status?: string;
 }
@@ -38,28 +39,36 @@ export async function createMetaAd(data: CreateAdRequest): Promise<MetaAdRespons
       access_token: process.env.META_ACCESS_TOKEN
     };
 
-    // Create ad creative
-    const adCreative: any = {
-      name: `${data.name} - Creative`,
-      object_story_spec: {
-        page_id: process.env.META_PAGE_ID,
-        link_data: {
-          message: data.creative.body,
-          name: data.creative.title,
-          link: data.creative.link_url || 'https://forvya.com',
-          call_to_action: {
-            type: data.creative.call_to_action_type || 'LEARN_MORE'
+    // Handle creative - either use existing creative ID or create new one
+    if (data.creative.creative_id) {
+      // Use existing creative
+      requestBody.creative = {
+        creative_id: data.creative.creative_id
+      };
+    } else {
+      // Create ad creative inline
+      const adCreative: any = {
+        name: `${data.name} - Creative`,
+        object_story_spec: {
+          page_id: process.env.META_PAGE_ID,
+          link_data: {
+            message: data.creative.body,
+            name: data.creative.title,
+            link: data.creative.link_url || 'https://forvya.com',
+            call_to_action: {
+              type: data.creative.call_to_action_type || 'LEARN_MORE'
+            }
           }
         }
+      };
+
+      // Add image if provided
+      if (data.creative.image_hash) {
+        adCreative.object_story_spec.link_data.image_hash = data.creative.image_hash;
       }
-    };
 
-    // Add image if provided
-    if (data.creative.image_hash) {
-      adCreative.object_story_spec.link_data.image_hash = data.creative.image_hash;
+      requestBody.creative = adCreative;
     }
-
-    requestBody.creative = adCreative;
 
     console.log('Making Meta Ad API call to:', url);
     console.log('Request body:', { ...requestBody, access_token: '[REDACTED]' });
@@ -85,7 +94,7 @@ export async function createMetaAd(data: CreateAdRequest): Promise<MetaAdRespons
       id: responseData.id,
       name: data.name,
       adset_id: data.adset_id,
-      creative: adCreative,
+      creative: requestBody.creative,
       status: data.status || 'PAUSED',
       created_time: new Date().toISOString()
     };

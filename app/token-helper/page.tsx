@@ -8,7 +8,7 @@ export default function TokenHelper() {
   const [error, setError] = useState<string | null>(null);
   const [isClient, setIsClient] = useState(false);
 
-  const appId = '1258821209561486'; // From your .env.local
+  const appId = '890337967464761'; // Candoro ODASIA/IG app (legacy ads app: 1258821209561486)
 
   useEffect(() => {
     setIsClient(true);
@@ -26,7 +26,7 @@ export default function TokenHelper() {
     if (!isClient) return '#';
     
     const redirectUri = encodeURIComponent(`${window.location.origin}/token-helper`);
-    const scope = encodeURIComponent('ads_management,ads_read,business_management');
+    const scope = encodeURIComponent('ads_management,ads_read,business_management,pages_show_list,pages_read_engagement,instagram_basic,instagram_content_publish,instagram_manage_insights,instagram_manage_comments');
     const state = encodeURIComponent('meta_token_generation');
     
     return `https://www.facebook.com/v21.0/dialog/oauth?client_id=${appId}&redirect_uri=${redirectUri}&scope=${scope}&response_type=code&state=${state}`;
